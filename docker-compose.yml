@@ -1,0 +1,45 @@
+services:
+  qudata-mongodb:
+    image: mongo:latest
+    container_name: qudata-mongodb
+    restart: always
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - qudata_network
+
+  qudata-redis:
+    image: redis:latest
+    container_name: qudata-redis
+    restart: always
+    ports:
+      - "127.0.0.1:6380:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - qudata_network
+
+  qudata-backend:
+    build: .
+    image: nexus.a-team-dev.tech/repositories/docker/qudata/qudata-backend:latest
+    container_name: qudata-backend
+    restart: always
+    ports:
+      - "127.0.0.1:8100:8000"
+    env_file:
+      - .env
+    depends_on:
+      - qudata-mongodb
+      - qudata-redis
+    networks:
+      - qudata_network
+
+volumes:
+  mongodb_data:
+  redis_data:
+
+networks:
+  qudata_network:
+    driver: bridge
