@@ -60,25 +60,6 @@ class UsersManager(BaseModelManager, UsersManagerInterface):
 
         raise UserDoesNotExist
 
-    async def oauth(
-        self, data: dict[str, Any], provider: Oauth2Provider
-    ) -> Optional[UserModel]:
-        email = data["email"]
-        username = data.get("login") or email.split("@")[0]
-        res = await self.collection.find_one_and_update(
-            {
-                "email": email,
-            },
-            {
-                "$set": {"last_login": datetime.now(UTC)},
-            },
-            return_document=ReturnDocument.AFTER,
-        )
-        if res:
-            return UserModel.model_validate(res)
-
-        return await self.create(username, email)
-
     async def create(
         self, username: str, email: str, orig_password: Optional[str] = None
     ) -> UserModel:

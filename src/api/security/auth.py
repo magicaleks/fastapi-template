@@ -8,8 +8,7 @@ from starlette import status
 from starlette.requests import Request
 from starlette.responses import Response
 
-from src.apps.base.responses import JsonResponse
-from src.apps.public.security import jwt
+
 from src.core.config import config
 from src.models.users import UserModel
 from src.repo import get_database

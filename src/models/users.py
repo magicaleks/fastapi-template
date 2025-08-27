@@ -1,6 +1,6 @@
 from datetime import datetime
 from enum import StrEnum
-from typing import Annotated, Optional
+from typing import Annotated, Optional, Union, Any
 
 from pydantic import Field
 
@@ -28,11 +28,22 @@ class Oauth2Provider(StrEnum):
     github = "github"
 
 
+class Oauth2Connection(BaseModel):
+    user_id: Union[int, str]
+    data: dict[str, Any]
+    provider: Oauth2Provider
+
+
 class UserStatus(StrEnum):
     registration = "registration"
     active = "active"
     blocked = "blocked"
     deleted = "deleted"
+
+
+class ScopePermissions:
+    pass
+
 
 
 class UserModel(DatabaseModel):
@@ -45,5 +56,6 @@ class UserModel(DatabaseModel):
     email: Optional[str] = None
     last_login: Optional[datetime] = None
     services: list[AuthService] = []
-    oauth2_providers: list[Oauth2Provider] = []
+    oauth2_connections: dict[Oauth2Provider, Oauth2Connection] = {}
+    scopes: dict[AuthService, list[str]] = {}
     status: UserStatus = UserStatus.registration

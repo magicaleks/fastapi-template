@@ -1,10 +1,7 @@
 from fastapi import APIRouter, Depends, Path
-from starlette.responses import Response
 
 from src.api.responses import response_docs
-from src.core.config import config
 from src.repo import DatabaseManager, get_database
-from src.repo.exceptions import EntityDoesNotExist
 
 
 router = APIRouter()

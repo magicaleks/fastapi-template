@@ -5,7 +5,6 @@ from bson import ObjectId
 from fastapi import UploadFile
 from pydantic import EmailStr
 
-from src.apps.public.models.auth import Oauth2Provider
 from src.models.users import UserModel
 from src.repo.interfaces.base import BaseManagerInterface
 
@@ -24,12 +23,6 @@ class UsersManagerInterface(BaseManagerInterface):
     @abstractmethod
     async def auth(
         self, email_or_username: str, orig_password: str
-    ) -> Optional[UserModel]:
-        pass
-
-    @abstractmethod
-    async def oauth(
-        self, data: dict[str, Any], provider: Oauth2Provider
     ) -> Optional[UserModel]:
         pass
 

@@ -1,7 +1,4 @@
-import boto3
-from botocore.exceptions import ClientError
 from motor.motor_asyncio import AsyncIOMotorClient, AsyncIOMotorCollection
-from mypy_boto3_s3.client import S3Client
 from pymongo.errors import OperationFailure
 
 from src.core.config import config
